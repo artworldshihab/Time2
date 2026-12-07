@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>TATHOI - 3D Deep Space Universe</title>
+  <title>Shihab & Mohona - 3D Deep Space Universe</title>
 
   <!-- Google Fonts: Luxury High-Contrast Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
       height: 100%;
       overflow: hidden;
       background-color: #000000;
-      font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+      font-family: 'Cinzel Decorative', 'Playfair Display', system-ui, -apple-system, sans-serif;
     }
 
     #webgl-canvas {
@@ -62,19 +62,19 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 42, 133, 0.4);
       border-radius: 24px;
-      padding: 42px 36px;
+      padding: 38px 28px;
       text-align: center;
       box-shadow: 0 0 60px rgba(255, 20, 147, 0.35), inset 0 0 25px rgba(255, 20, 147, 0.15);
       backdrop-filter: blur(18px);
-      max-width: 320px;
-      width: 86%;
+      max-width: 350px;
+      width: 90%;
       animation: floatUniverse 3.5s ease-in-out infinite alternate;
     }
 
     .heart-icon-box {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 18px;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
     }
 
     .heart-icon-box svg {
@@ -86,23 +86,25 @@
     }
 
     .loader-title {
-      font-size: 28px;
-      letter-spacing: 6px;
+      font-size: 21px;
+      letter-spacing: 2px;
+      line-height: 1.5;
       color: #ffffff;
       text-shadow: 0 0 15px #ff2a85, 0 0 35px #ff73b3;
       margin-bottom: 24px;
       font-weight: 900;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 
     .enter-btn {
       background: linear-gradient(135deg, #ff2a85, #ff73b3);
       border: none;
       color: #fff;
-      font-family: inherit;
+      font-family: 'Cinzel Decorative', sans-serif;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 3px;
-      padding: 13px 30px;
+      padding: 13px 28px;
       border-radius: 30px;
       cursor: pointer;
       box-shadow: 0 0 25px rgba(255, 42, 133, 0.8);
@@ -175,7 +177,10 @@
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </div>
-      <div class="loader-title">TATHOI</div>
+      <div class="loader-title">
+        ⏤͟͟♡𝐒𝐡𝐢𝐡𝐚𝐛ᥫ᭡<br>
+        ⏤͟͟♡𝐌𝐨𝐡𝐨𝐧𝐚ᥫ᭡
+      </div>
       <button class="enter-btn" id="enterBtn">✨ ENTER UNIVERSE ✨</button>
     </div>
   </div>
@@ -192,8 +197,9 @@
   </audio>
 
   <script>
-    // ক্লাউডিনারি সরাসরি ইমেজ লিঙ্ক
-    const MY_IMAGE_FILE = "https://res.cloudinary.com/nfw27bw2/image/upload/f_auto,q_auto/1000047712";
+    // আপলোড করা ছবিটি (Base64 বা ফাইল পাথ হিসেবে সেট করা)
+    // নোট: আপনি চাইলে এখানে আপনার লোকাল ফাইল নাম যেমন "photo.jpg" ও ব্যবহার করতে পারেন
+    const MY_IMAGE_FILE = "uploaded_photo.jpg"; 
 
     // --- ১. Three.js ইউনিভার্স ইনিশিয়ালাইজেশন ---
     const canvas = document.getElementById('webgl-canvas');
@@ -202,10 +208,9 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x000000); // ডিপ ব্ল্যাক স্পেস
+    scene.background = new THREE.Color(0x000000);
     scene.fog = new THREE.FogExp2(0x000000, 0.0018);
 
-    // ক্যামেরা একটু কাছে আনা হয়েছে যেন সবকিছু বড় ও স্পষ্ট দেখায়
     const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 1200);
     camera.position.set(0, 5, 100);
 
@@ -236,17 +241,18 @@
     const starField = new THREE.Points(starGeo, starMat);
     scene.add(starField);
 
-    // --- ৩. বড় ও আল্ট্রা-শার্প হাই-রেজোলিউশন টেক্সট (TATHOI) ---
+    // --- ৩. বড় ও আল্ট্রা-শার্প হাই-রেজোলিউশন টেক্সট (Shihab & Mohona) ---
     function createUltraCrispTextTexture(text) {
       const c = document.createElement('canvas');
       const ctx = c.getContext('2d');
-      c.width = 2048;
+      c.width = 2400; // লম্বা টেক্সট ও সিম্বলের জন্য চওড়া ক্যানভাস
       c.height = 512;
 
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '900 165px "Cinzel Decorative", "Playfair Display", Georgia, serif';
+      // ইউনিকোড সিম্বল ও ম্যাথ বোল্ড ফন্ট সাপোর্টের জন্য সিস্টেম ফন্ট যুক্ত করা হয়েছে
+      ctx.font = '900 135px system-ui, -apple-system, "Segoe UI", Roboto, "Cinzel Decorative", sans-serif';
 
       // স্ট্রং হোয়াইট নিয়ন কোর
       ctx.shadowColor = '#ffffff';
@@ -256,7 +262,7 @@
 
       // শার্প আউটলাইন
       ctx.shadowBlur = 0;
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 5;
       ctx.strokeStyle = '#ffffff';
       ctx.strokeText(text, c.width / 2, c.height / 2);
       ctx.fillText(text, c.width / 2, c.height / 2);
@@ -266,7 +272,9 @@
       texture.magFilter = THREE.LinearFilter;
       return texture;
     }
-    const textTexture = createUltraCrispTextTexture('TATHOI');
+
+    const textTextureShihab = createUltraCrispTextTexture('⏤͟͟♡𝐒𝐡𝐢𝐡𝐚𝐛ᥫ᭡');
+    const textTextureMohona = createUltraCrispTextTexture('⏤͟͟♡𝐌𝐨𝐡𝐨𝐧𝐚ᥫ᭡');
 
     // --- ৪. ১:১ স্কয়ার (1:1 Square) ফটো ফ্রেম + স্কয়ার নিয়ন স্নেক অ্যানিমেশন ---
     const squareCanvas = document.createElement('canvas');
@@ -277,14 +285,12 @@
     squareTexture.minFilter = THREE.LinearFilter;
     squareTexture.magFilter = THREE.LinearFilter;
 
-    // ক্যাশড ফটো ক্যানভাস (১:১ স্কয়ার শেপ)
     const photoCacheCanvas = document.createElement('canvas');
     const photoCacheCtx = photoCacheCanvas.getContext('2d');
     photoCacheCanvas.width = 1024;
     photoCacheCanvas.height = 1024;
     let isPhotoReady = false;
 
-    // স্কয়ার ফ্রেমের মাপ
     const sqX = 70, sqY = 70, sqSize = 884, sqRadius = 40;
 
     function roundedRectPath(ctx, x, y, size, radius) {
@@ -309,41 +315,32 @@
       roundedRectPath(photoCacheCtx, sqX, sqY, sqSize, sqRadius);
       photoCacheCtx.clip();
 
-      // পারফেক্ট ১:১ সেন্টার ক্রপ
+      // পারফেক্ট ১:১ সেন্টার ক্রপ (মুখমণ্ডল যেন মাঝখানে থাকে সেজন্য উপরে সামান্য অ্যাডজাস্ট করা হয়েছে)
       const minSide = Math.min(myImg.width, myImg.height);
       const sx = (myImg.width - minSide) / 2;
-      const sy = (myImg.height - minSide) / 2;
+      const sy = (myImg.height - minSide) * 0.25; 
       photoCacheCtx.drawImage(myImg, sx, sy, minSide, minSide, sqX, sqY, sqSize, sqSize);
       photoCacheCtx.restore();
       isPhotoReady = true;
     };
 
-    // স্কয়ারের পেরিমিটার জুড়ে স্নেকের পয়েন্ট নির্ণয় ফাংশন
     function getPointOnSquarePerimeter(dist, totalPerimeter, x, y, size) {
       let d = ((dist % totalPerimeter) + totalPerimeter) % totalPerimeter;
-      if (d < size) {
-        return { x: x + d, y: y }; // Top edge
-      }
+      if (d < size) return { x: x + d, y: y };
       d -= size;
-      if (d < size) {
-        return { x: x + size, y: y + d }; // Right edge
-      }
+      if (d < size) return { x: x + size, y: y + d };
       d -= size;
-      if (d < size) {
-        return { x: x + size - d, y: y + size }; // Bottom edge
-      }
+      if (d < size) return { x: x + size - d, y: y + size };
       d -= size;
-      return { x: x, y: y + size - d }; // Left edge
+      return { x: x, y: y + size - d };
     }
 
-    // ১:১ স্কয়ার নিয়ন স্নেক অ্যানিমেশন রেন্ডারার
     function updateSquareSnakeFrame(time) {
       squareCtx.clearRect(0, 0, 1024, 1024);
 
       if (isPhotoReady) {
         squareCtx.drawImage(photoCacheCanvas, 0, 0);
       } else {
-        // ছবি আসার আগ পর্যন্ত সফট পিংক ব্যাকগ্রাউন্ড
         squareCtx.save();
         roundedRectPath(squareCtx, sqX, sqY, sqSize, sqRadius);
         squareCtx.fillStyle = '#2b0015';
@@ -351,7 +348,6 @@
         squareCtx.restore();
       }
 
-      // বেস সফট স্কয়ার বর্ডার
       squareCtx.save();
       roundedRectPath(squareCtx, sqX, sqY, sqSize, sqRadius);
       squareCtx.lineWidth = 6;
@@ -360,11 +356,10 @@
       squareCtx.stroke();
       squareCtx.restore();
 
-      // স্কয়ার স্নেক অ্যানিমেশন লজিক
       const totalPerimeter = sqSize * 4;
-      const snakeSpeed = 1600; // পিক্সেল/সেকেন্ড
+      const snakeSpeed = 1600;
       const headDist = (time * snakeSpeed) % totalPerimeter;
-      const snakeLength = 950; // স্নেকের দৈর্ঘ্য
+      const snakeLength = 950;
       const segments = 28;
 
       for (let i = 0; i < segments; i++) {
@@ -378,14 +373,13 @@
         squareCtx.beginPath();
         squareCtx.moveTo(p1.x, p1.y);
         squareCtx.lineTo(p2.x, p2.y);
-        squareCtx.lineWidth = 6 + frac * 16; // হেডের কাছে মোটা হবে
+        squareCtx.lineWidth = 6 + frac * 16;
         squareCtx.strokeStyle = `rgba(255, 42, 133, ${frac * 0.95})`;
         squareCtx.shadowColor = '#ff2a85';
         squareCtx.shadowBlur = 24 * frac;
         squareCtx.stroke();
       }
 
-      // স্নেকের উজ্জ্বল গ্লোয়িং হেড
       const headPoint = getPointOnSquarePerimeter(headDist, totalPerimeter, sqX, sqY, sqSize);
       squareCtx.beginPath();
       squareCtx.arc(headPoint.x, headPoint.y, 14, 0, Math.PI * 2);
@@ -415,8 +409,15 @@
     const emojiHeart = createEmojiTexture('💖');
 
     // --- ৬. শেয়ার্ড ম্যাটেরিয়ালস ---
-    const sharedTextMaterial = new THREE.SpriteMaterial({
-      map: textTexture,
+    const sharedTextMaterialShihab = new THREE.SpriteMaterial({
+      map: textTextureShihab,
+      transparent: true,
+      opacity: 0.98,
+      color: 0xff2a85
+    });
+
+    const sharedTextMaterialMohona = new THREE.SpriteMaterial({
+      map: textTextureMohona,
       transparent: true,
       opacity: 0.98,
       color: 0xff2a85
@@ -436,11 +437,10 @@
     const items = [];
     const fallHeight = 320;
 
-    // ৩টি লেয়ারে ৩৬০° পরিধি জুড়ে কলামের বিন্যাস
     const ringConfigs = [
-      { radius: 42, columns: 8, itemsPerCol: 6 },   // ভেতরের সারি
-      { radius: 72, columns: 12, itemsPerCol: 6 },  // মাঝের সারি
-      { radius: 105, columns: 16, itemsPerCol: 5 }  // বাইরের সারি
+      { radius: 42, columns: 8, itemsPerCol: 6 },
+      { radius: 72, columns: 12, itemsPerCol: 6 },
+      { radius: 105, columns: 16, itemsPerCol: 5 }
     ];
 
     ringConfigs.forEach((ring) => {
@@ -456,16 +456,21 @@
           const typeIndex = (c + i) % 5;
           let mat, scaleX, scaleY;
 
-          if (typeIndex === 0 || typeIndex === 2) {
-            // TATHOI টেক্সট (অনেক বড় ও বোল্ড: 42 x 10.5)
-            mat = sharedTextMaterial;
-            scaleX = 42;
-            scaleY = 10.5;
+          if (typeIndex === 0) {
+            // Shihab টেক্সট
+            mat = sharedTextMaterialShihab;
+            scaleX = 48;
+            scaleY = 10.2;
+          } else if (typeIndex === 2) {
+            // Mohona টেক্সট
+            mat = sharedTextMaterialMohona;
+            scaleX = 48;
+            scaleY = 10.2;
           } else if (typeIndex === 1) {
-            // ১:১ স্কয়ার স্নেক ফটো ফ্রেম (বিশাল ও আকর্ষণীয়: 22 x 22)
+            // ১:১ স্কয়ার স্নেক ফটো ফ্রেম
             mat = sharedAvatarMaterial;
             scaleX = 22;
-            scaleY = 22; // পারফেক্ট ১:১ স্কয়ার
+            scaleY = 22;
           } else if (typeIndex === 3) {
             // রিবন
             mat = sharedRibbonMaterial;
@@ -498,11 +503,11 @@
     let clock = new THREE.Clock();
 
     function updateSynchronizedColor(time) {
-      // ৩১৫° থেকে ৩৫৫° এর মধ্যে পিংক, হট মেজেন্টা ও ডিপ রোজ রঙে ঘুরবে
       const hue = (Math.sin(time * 0.6) * 0.5 + 0.5) * (355 - 315) + 315; 
       currentColor.setHSL(hue / 360, 1.0, 0.62);
 
-      sharedTextMaterial.color.copy(currentColor);
+      sharedTextMaterialShihab.color.copy(currentColor);
+      sharedTextMaterialMohona.color.copy(currentColor);
     }
 
     // --- ৯. অ্যানিমেশন ও রেন্ডার লুপ ---
@@ -511,13 +516,9 @@
 
       const elapsedTime = clock.getElapsedTime();
 
-      // ১:১ স্কয়ার ফ্রেমের চারপাশের নিয়ন স্নেক অ্যানিমেশন
       updateSquareSnakeFrame(elapsedTime);
-
-      // টেক্সট কালার সিঙ্ক
       updateSynchronizedColor(elapsedTime);
 
-      // সারিবদ্ধভাবে ৩৬০° কলামে ওপর থেকে নিচে ঝরে পড়া
       for (let i = 0; i < items.length; i++) {
         const item = items[i];
         item.position.y -= item.userData.speed;
@@ -527,7 +528,6 @@
         }
       }
 
-      // নক্ষত্ররাজির হালকা ঘূর্ণন
       starField.rotation.y = elapsedTime * 0.012;
       starField.rotation.x = elapsedTime * 0.006;
 
@@ -566,7 +566,6 @@
       }
     });
 
-    // রেসপনসিভ উইন্ডো
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
